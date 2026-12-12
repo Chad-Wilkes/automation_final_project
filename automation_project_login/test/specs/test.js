@@ -48,9 +48,17 @@ describe('My Login application', () => {
         await expect(LoginPage.btnSubmit).toBeDisabled()
     })
 
-      it('should disable the login button when password field is blank', async () => {
+    it('should disable the login button when password field is blank', async () => {
         await LoginPage.login(TEST_USER, '')
         await expect(LoginPage.btnSubmit).toBeDisabled()
     })
-})
 
+    it('should login with valid credentials', async () => {
+        await LoginPage.login(TEST_USER, TEST_PASS)
+        await browser.pause(10000)
+        await browser.refresh();
+        await expect(ExpectPage.dashboardExpect).toBeExisting()
+        await expect(ExpectPage.dashboardExpect).toHaveText(
+            expect.stringContaining('Dashboard'))
+    })
+})
